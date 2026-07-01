@@ -1,0 +1,97 @@
+{
+    "dataset_info": {
+        "rows": 19569,
+        "columns": 9,
+        "target_column": "price",
+        "task_type": "regression",
+        "numeric_features": 8,
+        "categorical_features": 0,
+        "memory_mb": 1.344
+    },
+    "duplicate_analysis": {
+        "duplicate_count": 0,
+        "duplicate_pct": 0.0,
+        "issues": [],
+        "recommended_actions": []
+    },
+    "target_analysis": {
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "issues": [],
+        "recommended_actions": [],
+        "mean": 1.9085,
+        "std": 0.9544,
+        "min": 0.15,
+        "max": 4.822,
+        "median": 1.732,
+        "skewness": 0.7559,
+        "outlier_pct": 1.39,
+        "has_negative_values": false
+    },
+    "feature_issues": {
+        "AveRooms": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew"
+            ],
+            "recommended_actions": [
+                "consider_log_transform"
+            ]
+        },
+        "AveBedrms": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew",
+                "high_outliers"
+            ],
+            "recommended_actions": [
+                "consider_log_transform",
+                "review_outliers"
+            ]
+        },
+        "Population": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew",
+                "high_outliers"
+            ],
+            "recommended_actions": [
+                "consider_log_transform",
+                "review_outliers"
+            ]
+        },
+        "AveOccup": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew"
+            ],
+            "recommended_actions": [
+                "consider_log_transform"
+            ]
+        }
+    },
+    "correlation_analysis": {
+        "high_correlation_pairs": [
+            {
+                "feature_1": "Latitude",
+                "feature_2": "Longitude",
+                "correlation": 0.924
+            }
+        ],
+        "potential_leakage_features": []
+    },
+    "recommended_preprocessing_pipeline": [
+        "consider_log_transform",
+        "remove_multicollinearity",
+        "review_outliers"
+    ],
+    "ml_readiness": {
+        "score": 85,
+        "status": "READY",
+        "total_issue_count": 5
+    }
+}

@@ -1,0 +1,122 @@
+{
+    "dataset_info": {
+        "rows": 20690,
+        "columns": 9,
+        "target_column": "price",
+        "task_type": "regression",
+        "numeric_features": 8,
+        "categorical_features": 0,
+        "memory_mb": 1.425
+    },
+    "duplicate_analysis": {
+        "duplicate_count": 50,
+        "duplicate_pct": 0.24,
+        "issues": [
+            "duplicate_rows"
+        ],
+        "recommended_actions": [
+            "remove_duplicates"
+        ]
+    },
+    "target_analysis": {
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "issues": [
+            "target_outliers"
+        ],
+        "recommended_actions": [
+            "review_target_outliers"
+        ],
+        "mean": 2.0679,
+        "std": 1.1533,
+        "min": 0.15,
+        "max": 5.0,
+        "median": 1.796,
+        "skewness": 0.9789,
+        "outlier_pct": 5.18,
+        "has_negative_values": false
+    },
+    "feature_issues": {
+        "MedInc": {
+            "feature_type": "numeric",
+            "missing_pct": 4.99,
+            "issues": [
+                "high_skew",
+                "missing_values"
+            ],
+            "recommended_actions": [
+                "median_imputation",
+                "consider_log_transform"
+            ]
+        },
+        "AveRooms": {
+            "feature_type": "numeric",
+            "missing_pct": 3.0,
+            "issues": [
+                "high_skew",
+                "missing_values"
+            ],
+            "recommended_actions": [
+                "median_imputation",
+                "consider_log_transform"
+            ]
+        },
+        "AveBedrms": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew",
+                "high_outliers"
+            ],
+            "recommended_actions": [
+                "consider_log_transform",
+                "review_outliers"
+            ]
+        },
+        "Population": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew",
+                "high_outliers"
+            ],
+            "recommended_actions": [
+                "consider_log_transform",
+                "review_outliers"
+            ]
+        },
+        "AveOccup": {
+            "feature_type": "numeric",
+            "missing_pct": 0.0,
+            "issues": [
+                "high_skew"
+            ],
+            "recommended_actions": [
+                "consider_log_transform"
+            ]
+        }
+    },
+    "correlation_analysis": {
+        "high_correlation_pairs": [
+            {
+                "feature_1": "Latitude",
+                "feature_2": "Longitude",
+                "correlation": 0.925
+            }
+        ],
+        "potential_leakage_features": []
+    },
+    "recommended_preprocessing_pipeline": [
+        "consider_log_transform",
+        "median_imputation",
+        "remove_duplicates",
+        "remove_multicollinearity",
+        "review_outliers",
+        "review_target_outliers"
+    ],
+    "ml_readiness": {
+        "score": 76,
+        "status": "NEEDS_MINOR_PREPROCESSING",
+        "total_issue_count": 8
+    }
+}
